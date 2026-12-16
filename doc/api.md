@@ -132,14 +132,15 @@ Returns `x` wrapped in ANSI SGR escape codes for `style`.
    are, so strip them first when `x` comes from untrusted input.
    
    The optional 3rd arg, `supports-color`, is a supports-color
-   :context map (`{:env {...} :runtime {...}}`), for mocking in tests.
-   Its entries override the live process reads, and anything it
-   leaves out still comes from the real process. An env var missing
-   from :env is read from the real environment, so a test that needs
-   a fixed context sets every other key in
+   context map (`{:env {...} :runtime {...}}`), for mocking in tests.
+   This context map is what would be returned from `supports-color.core/profile`.
+   The supports-color lib is bundled with Sugar. Its entries override the live
+   process reads, and anything it leaves out still comes from the real process.
+   An env var missing from `:env` is read from the real environment, so a test
+   that needs a fixed context sets every other key in
    `supports-color.core/env-var-keys` to nil. The color level and the
    mood are resolved from it for this call only. A mocked context
-   never queries the real terminal, unless it supplies :runtime :tty
+   never queries the real terminal, unless it supplies `:runtime` `:tty`
    itself.
    
    In browsers the level is always 3, and the mood follows
@@ -181,11 +182,12 @@ Returns `x` wrapped in ANSI SGR escape codes for `style`.
    * **`:background-color`**
        - `[:or :string :keyword [:tuple :int :int :int] :int]`
        - Optional.
-       - A color, in any form that `:color` accepts, resolved the same way. Use a `subtle-` name, such as `:subtle-blue`, for a low-contrast background behind the terminal's own text color. `:max` and `:neutral` leave the background unchanged.
+       - A color, in any form that `:color` accepts, resolved the same way. Use a `subtle-` name, such as `:subtle-blue`, for a low-contrast background behind the terminal's own text color.
    
    * **`:font-weight`**
        - `#{:bold :dim :normal}`
        - Optional.
+       - `:dim` isn't technically a font-weight, but unfortunately this is how the font-weight slot for SGR works under the hood, so we are stuck with it.
    
    * **`:font-style`**
        - `#{:normal :italic}`

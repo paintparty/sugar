@@ -1,7 +1,7 @@
 # Sugar
 
 **Flexible ANSI SGR utility for styling text in console environments**<br>
-<sub>Works with Clojure, ClojureScript, and Babashka</sub>
+<sub>Works with Clojure, ClojureScript, Babashka, and Jolt</sub>
 
 <br/>
 <br/>
@@ -25,7 +25,6 @@ The Sugar API offers:
 => "\033[1;38;2;255;0;0;48;2;0;175;255mhello\033[m"
 ```
 
-sugar does not sanitize the text. Escape codes already in it reach the terminal unchanged.
 
 <br>
 

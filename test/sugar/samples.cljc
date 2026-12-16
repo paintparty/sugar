@@ -18,7 +18,7 @@
    font-weight
    strikethrough 
    use-background-color?
-   use-neutral-background-color?
+   use-subtle-background-color?
    supports-color]
   (doseq [prefix ["" "extra-light-" "light-" "soft-" "medium-" "dark-" "extra-dark-"]
           :let   [prefix-display (if (= prefix "") "resolved-" prefix)]]
@@ -30,19 +30,21 @@
                                  base-colors
                                  (filter #(not (contains? #{"white" "black" "gray"} %)) base-colors))
                 :when       (not (contains? #{"white" "black" "gray"} color))]
-            (styled (if (or use-background-color?
-                            use-neutral-background-color?)
-                      (str " " bgc " ") 
-                      color)
-                    {:color            (str prefix color)
-                     :strikethrough    strikethrough
-                     :font-weight      font-weight
-                     :font-style       font-style
-                     :background-color (cond use-background-color?
-                                             bgc
-                                             use-neutral-background-color?
-                                             "gray")}
-                    supports-color))))))
+            (let [fg-text (if (or use-background-color?
+                                  use-subtle-background-color?)
+                            (str " " bgc " ") 
+                            color)]
+              (styled 
+               fg-text
+               {:color            (str prefix color)
+                :strikethrough    strikethrough
+                :font-weight      font-weight
+                :font-style       font-style
+                :background-color (cond use-background-color?
+                                        bgc
+                                        use-subtle-background-color?
+                                        (str "subtle-" bgc))}
+               supports-color)))))))
 
 (defn row-label [s x]
   (pln (sgr* :italic-gray
@@ -100,7 +102,7 @@
     (grid nil font-weight nil nil nil supports-color))
   (row-label "using background-color" nil)
   (grid nil nil nil true nil supports-color)
-  (row-label "using neutral background-color" nil)
+  (row-label "using subtle background-color" nil)
   (grid nil nil nil nil true supports-color)
   (row-label "text-decoration-basics" nil)
   (text-decoration-basics supports-color))
